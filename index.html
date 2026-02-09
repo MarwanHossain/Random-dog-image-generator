@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://matcha.mizu.sh/matcha.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+</head>
+<body>
+<h1 style="text-align: center;">Welcome to Random Dog Photo Generator</h1>
+<h2 style="text-align:center;">Random Dog photo</h2>
+
+<div style="position: relative; display: flex; flex-direction: column;align-items: center;">
+<p id="result"></p>
+<button style="display: inline;" onclick="randomGenerator()">Generate</button>
+</div>
+  <script>
+    async function randomGenerator(){
+        document.getElementById("result").innerHTML="Loading...";
+    const apiUrl ="https://dog.ceo/api/breeds/image/random";
+    const imagedata= await axios.get(apiUrl);
+    const data = imagedata.data.message;
+    // const response= await fetch(apiUrl);
+    // const imageData =await response.json();
+    // const data = imageData.message;
+    const img = `<img src="${data}">`;
+    document.getElementById("result").innerHTML=img;
+
+    }
+    randomGenerator()
+  </script>
+
+</body>
+</html>
